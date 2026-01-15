@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Stay | Hotel Site</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --accent-gold: #b0914f; --dark-bg: #1a1a1a; }
+        body { font-family: 'Georgia', serif; background-color: #fff; scroll-behavior: smooth; }
+
+        .top-info { background: #000; color: #ccc; font-size: 0.75rem; padding: 5px 0; }
+        .top-info a { color: #ccc; text-decoration: none; margin-left: 15px; }
+
+        .navbar-brand { font-size: 1.8rem; letter-spacing: 1px; }
+        .nav-link { text-transform: uppercase; font-size: 0.85rem; margin: 0 10px; font-weight: 500; }
+        
+        .hero-section {
+            height: 550px;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .search-container {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%); 
+            width: 80%;
+            background: rgba(26, 26, 26, 0.95);
+            padding: 25px;
+            border-radius: 4px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+        .btn-gold { background-color: var(--accent-gold); color: white; border: none; padding: 10px 25px; }
+        .btn-gold:hover { background-color: #967b43; color: white; }
+
+        .info-title { border-bottom: 2px solid var(--accent-gold); display: inline-block; padding-bottom: 5px; margin-bottom: 15px; font-weight: bold; }
+        .room-table-section { margin-top: 100px; }
+
+        .gallery-img { 
+            width: 100%; 
+            height: 250px; 
+            object-fit: cover; 
+            transition: transform 0.3s ease; 
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .gallery-img:hover { transform: scale(1.05); }
+        .gallery-section { padding: 60px 0; background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <div class="top-info">
+        <div class="container d-flex justify-content-between">
+            <div><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, Colombo</div>
+            <div>
+                <i class="fas fa-phone"></i> 041-229 40 24 
+                <i class="fas fa-envelope ms-3"></i> hotel@grandstay.com
+                <a href="#">LKR <i class="fas fa-caret-down"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">GRAND STAY <small class="d-block fs-6 fw-normal text-muted">Elevating Every Moment of Your Stay!</small></a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-gold ms-3" href="book.html">Booking</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="search-container">
+            <form class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small">Check-In</label>
+                    <input type="date" class="form-control" id="checkIn">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Check-Out</label>
+                    <input type="date" class="form-control" id="checkOut">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">Adults</label>
+                    <select class="form-select"><option>1</option><option>2</option></select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">Children</label>
+                    <select class="form-select"><option>0</option><option>1</option></select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-gold w-100 fw-bold" onclick="loadRooms()">Check Availability</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <main class="container room-table-section mb-5">
+        <div class="row g-5">
+            <div class="col-md-4">
+                <h5 class="info-title">Grand Stay Hotel</h5>
+                <p class="text-primary fw-bold">Ayubowan! (You may live long)</p>
+                <p class="text-muted small">Welcome to Grand Stay! Grand Stay is a refined destination where comfort, elegance, and exceptional hospitality come together. Designed for both leisure and business travelers, our hotel offers a peaceful retreat complemented by modern amenities and attentive service.</p>
+                <p class="text-muted small">Each room at Grand Stay is thoughtfully furnished to provide a relaxing atmosphere, featuring stylish interiors, comfortable bedding, and contemporary facilities to ensure a memorable stay. Guests can enjoy carefully curated dining experiences, serene common spaces, and seamless services tailored to meet every need.
+
+Conveniently located and dedicated to excellence, Grand Stay is more than just a place to rest — it is a place to unwind, reconnect, and experience true hospitality. Whether you are visiting for a short getaway or an extended stay, Grand Stay promises comfort, quality, and a welcoming experience from the moment you arrive.</p>
+            </div>
+            <div class="col-md-4">
+                <h5 class="info-title">Hotel Overview</h5>
+                <ul class="list-unstyled small text-muted">
+                    <li class="mb-2"><i class="fas fa-star text-warning me-2"></i> 5 Star Luxury Rating</li>
+                    <li class="mb-2"><i class="fas fa-wifi text-success me-2"></i> Complimentary High-speed WiFi</li>
+                    <li class="mb-2"><i class="fas fa-utensils text-success me-2"></i> 24/7 Fine Dining</li>
+                    <li class="mb-2"><i class="fas fa-phone me-2"></i> 041-229 40 24</li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5 class="info-title">Location</h5>
+                <div class="ratio ratio-16x9 shadow-sm rounded">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126841.1396342898!2d79.77353916964436!3d6.921833118218158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae253d10f7a7003%3A0x320b2e4d32d3838d!2sColombo!5e0!3m2!1sen!2slk!4v1700000000000" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="rooms" class="mt-5 pt-5">
+            <h4 class="fw-bold mb-4">Live Availability From Server</h4>
+            <div class="table-responsive">
+                <table class="table table-hover border">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Room #</th>
+                            <th>Category</th>
+                            <th>Current Status</th>
+                            <th>Rate (Night)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roomTableBody">
+                        <tr><td colspan="4" class="text-center text-muted">Click "Check Availability" to load data from Java Server...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-2">Our Gallery</h2>
+            <div class="text-center mb-5"><span class="info-title" style="width: 80px;"></span></div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800" class="gallery-img shadow" alt="Deluxe Room">
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800" class="gallery-img shadow" alt="Hotel Lobby">
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800" class="gallery-img shadow" alt="Suite">
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800" class="gallery-img shadow" alt="Pool Side">
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800" class="gallery-img shadow" alt="Bedroom">
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff43c63efe81?auto=format&fit=crop&w=800" class="gallery-img shadow" alt="Restaurant">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <p class="mb-0 small">&copy; Grand Stay Hotel Management System.</p>
+    </footer>
+
+    <script>
+    async function loadRooms() {
+        try {
+            const response = await fetch('http://localhost:9191/api/rooms');
+            const rooms = await response.json();
+            
+            const container = document.getElementById('roomDisplayContainer'); 
+            container.innerHTML = ''; 
+
+            rooms.forEach(room => {
+                if(room.status === 'Available') {
+                    const card = `
+                        <div class="col-md-4 mb-4">
+                            <div class="card shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400" class="card-img-top" alt="Room">
+                                <div class="card-body">
+                                    <h5 class="card-title">${room.type} - Room ${room.roomNumber}</h5>
+                                    <p class="card-text text-success fw-bold">LKR ${room.pricePerNight} / Night</p>
+                                    <a href="book.html?room=${room.roomNumber}" class="btn btn-gold w-100">Book This Room</a>
+                                </div>
+                            </div>
+                        </div>`;
+                    container.innerHTML += card;
+                }
+            });
+        } catch (error) {
+            console.error("Error loading rooms:", error);
+        }
+    }
+    </script>
+</body>
+</html>
